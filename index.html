@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TabularyxValiData - De Dados Caóticos a Decisões Precisas em Minutos</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --danger: #ef4444;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .highlight {
+            color: #fbbf24;
+            position: relative;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #fbbf24;
+            color: #1e3a8a;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+            animation: pulse-btn 2s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.5);
+            background: #f59e0b;
+            animation: none;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* Social Proof Bar */
+        .social-proof {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .social-proof p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .logo-placeholder {
+            font-weight: 700;
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: #fef2f2;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .before, .after {
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .before {
+            background: white;
+            border: 2px solid #fca5a5;
+        }
+
+        .after {
+            background: white;
+            border: 2px solid #6ee7b7;
+        }
+
+        .before h3, .after h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .before h3 {
+            color: var(--danger);
+        }
+
+        .after h3 {
+            color: var(--success);
+        }
+
+        .before ul, .after ul {
+            list-style: none;
+        }
+
+        .before li, .after li {
+            padding: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .before li::before {
+            content: '❌ ';
+        }
+
+        .after li::before {
+            content: '✅ ';
+        }
+
+        /* Single Offer Section */
+        .offer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .offer-box {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            color: var(--dark);
+            position: relative;
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef4444;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            animation: pulse-badge 2s infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        .offer-price {
+            margin: 40px 0;
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+
+        .current-price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .current-price small {
+            font-size: 1.5rem;
+            color: var(--gray);
+        }
+
+        .installment {
+            font-size: 1.2rem;
+            color: var(--success);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .offer-features {
+            list-style: none;
+            margin: 40px 0;
+            text-align: left;
+        }
+
+        .offer-features li {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .offer-features li::before {
+            content: '✅ ';
+            font-size: 1.3rem;
+        }
+
+        .guarantee-seal {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0fdf4;
+            border-radius: 15px;
+            border: 2px solid #6ee7b7;
+        }
+
+        .guarantee-seal p {
+            color: #065f46;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-card p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1e3a8a;
+        }
+
+        .testimonial-author .name {
+            font-weight: 600;
+        }
+
+        .testimonial-author .role {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .faq-answer {
+            color: var(--gray);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .urgency {
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-box {
+                padding: 40px 20px;
+                margin: 0 10px;
+            }
+
+            .current-price {
+                font-size: 3rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    🔥 Oferta de Lançamento: 40% OFF
+                </div>
+                <h1>
+                    De Dados <span class="highlight">Caóticos</span> a Decisões 
+                    <span class="highlight">Precisas</span> em Minutos
+                </h1>
+                <p>
+                    Automatize a limpeza do Excel e libere <strong>80% do seu tempo</strong> 
+                    para análises estratégicas. Tenha planilhas perfeitas sem esforço manual.
+                </p>
+                <a href="https://pay.hotmart.com/E106565818J?bid=1786980712313" class="btn btn-primary">
+                    🚀 QUERO ECONOMIZAR 12H/SEMANA
+                </a>
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                    ⚡ Acesso imediato • 🔒 Compra segura • ✅ Garantia de 7 dias
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <p>Mais de <strong>2.500 analistas</strong> já economizam 12h/semana com TabularyxValiData</p>
+            <div class="logos">
+                <span class="logo-placeholder">🏢 TechCorp</span>
+                <span class="logo-placeholder">📊 DataLabs</span>
+                <span class="logo-placeholder">🏦 FinAnalytics</span>
+                <span class="logo-placeholder">📈 MarketIntel</span>
+                <span class="logo-placeholder">🔬 ResearchHub</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>80%</h3>
+                    <p>Menos tempo em preparação de dados</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99.9%</h3>
+                    <p>Precisão na validação automática</p>
+                </div>
+                <div class="stat-item">
+                    <h3>12h</h3>
+                    <p>Economia semanal média por usuário</p>
+                </div>
+                <div class="stat-item">
+                    <h3>0</h3>
+                    <p>Erros silenciosos em seus relatórios</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem/Solution -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title">Transforme Seu Fluxo de Trabalho</h2>
+            <div class="before-after">
+                <div class="before">
+                    <h3>❌ Antes</h3>
+                    <ul>
+                        <li>4 horas limpando dados manualmente</li>
+                        <li>Erros de digitação passando despercebidos</li>
+                        <li>Decisões baseadas em dados duvidosos</li>
+                        <li>Retrabalho constante em planilhas</li>
+                        <li>Estresse e prazos apertados</li>
+                    </ul>
+                </div>
+                <div class="after">
+                    <h3>✅ Depois</h3>
+                    <ul>
+                        <li>3 cliques e dados prontos para análise</li>
+                        <li>Validação automática com 99.9% de precisão</li>
+                        <li>Relatórios confiáveis que impressionam</li>
+                        <li>Foco total em insights estratégicos</li>
+                        <li>Mais produtividade e menos estresse</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Single Offer Section -->
+    <section class="offer" id="offer">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Oferta Especial de Lançamento</h2>
+            <div class="offer-box">
+                <div class="offer-badge">⚡ OFERTA POR TEMPO LIMITADO</div>
+                
+                <h3 style="font-size: 2rem; margin-bottom: 20px; color: var(--dark);">
+                    Acesso Vitalício ao TabularyxValiData
+                </h3>
+                
+                <div class="offer-price">
+                    <div class="original-price">
+                        De: R$ 497
+                    </div>
+                    <div class="current-price">
+                        R$ 297 <small>à vista</small>
+                    </div>
+                    <div class="installment">
+                        ou 12x de R$ 30,72* no cartão
+                    </div>
+                </div>
+
+                <ul class="offer-features">
+                    <li>Acesso vitalício ao TabularyxValiData</li>
+                    <li>Processamento ilimitado de planilhas Excel</li>
+                    <li>Detecção automática de linhas incompletas</li>
+                    <li>Identificação de duplicatas por CPF/documento</li>
+                    <li>Remoção inteligente de colunas redundantes</li>
+                    <li>Normalização automática de textos e números</li>
+                    <li>Formatação de datas para padrão brasileiro</li>
+                    <li>5 opções de formatação de texto</li>
+                    <li>Exportação para Excel sem modificar original</li>
+                </ul>
+
+                <a href="https://pay.hotmart.com/E106565818J?bid=1786980712313" class="btn btn-primary" style="width: 100%;">
+                    🔥 GARANTIR MEU ACESSO AGORA
+                </a>
+
+                <div class="guarantee-seal">
+                    <p>🛡️ GARANTIA INCONDICIONAL DE 7 DIAS</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">
+                        Se você não economizar pelo menos 10 horas no primeiro mês, 
+                        devolvemos 100% do seu dinheiro. Sem perguntas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">O Que Você Recebe</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Nunca Mais Decisões Erradas</h3>
+                    <p>Elimine erros silenciosos que custam milhões. Nossa IA identifica e corrige inconsistências antes que afetem seus relatórios.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Velocidade que Impressiona</h3>
+                    <p>Processe milhares de linhas em segundos. O que levava horas de trabalho manual agora acontece em tempo recorde.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Confiança Total em Cada Número</h3>
+                    <p>Tenha 100% de certeza na qualidade dos seus dados. Cada ação é registrada e pode ser auditada.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Foco no Que Realmente Importa</h3>
+                    <p>Liberte-se das tarefas repetitivas e concentre-se em análises estratégicas que geram valor real para sua empresa.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Segurança de Nível Empresarial</h3>
+                    <p>Seus dados são processados em seu computador local. Nada é enviado a servidores. Privacidade total garantida.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Compatibilidade Total</h3>
+                    <p>Exporte para Excel, Google Sheets, Power BI, Tableau e qualquer ferramenta de análise que você utiliza.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Resultados Reais de Clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"Reduzi de 3 dias para 20 minutos minha preparação de dados. O ROI foi imediato e impressionante."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">MS</div>
+                        <div>
+                            <div class="name">Maria Santos</div>
+                            <div class="role">Analista Sênior</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Finalmente posso confiar nos meus relatórios. Eliminamos erros que quase causaram prejuízos de R$ 500 mil."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">JO</div>
+                        <div>
+                            <div class="name">João Oliveira</div>
+                            <div class="role">Gestor Financeiro</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Como pesquisadora, economizo 15 horas semanais. Agora foco na análise, não na limpeza de dados."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">AL</div>
+                        <div>
+                            <div class="name">Ana Lima</div>
+                            <div class="role">Pesquisadora Acadêmica</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            <div class="faq-item">
+                <div class="faq-question">🤔 Funciona com Google Sheets?</div>
+                <div class="faq-answer">Sim! O TabularyxValiData é compatível com qualquer programa desde que os arquivos estejam em .xlsx.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">🔒 Meus dados estão seguros?</div>
+                <div class="faq-answer">Absolutamente. Seus dados nunca são compartilhados.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">💻 Preciso saber programar?</div>
+                <div class="faq-answer">Não! Nossa interface é 100% intuitiva. Basta fazer upload da planilha e deixar o TabularyxValiData fazer o trabalho pesado.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">📊 O acesso é vitalício mesmo?</div>
+                <div class="faq-answer">Sim! Você paga uma única vez e tem acesso para sempre, incluindo todas as atualizações futuras gratuitamente*.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">💳 Quais formas de pagamento?</div>
+                <div class="faq-answer">Aceitamos cartão de crédito (à vista ou parcelado), PIX e boleto bancário. O acesso é liberado imediatamente após a confirmação.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Pronto para Transformar Suas Planilhas?</h2>
+            <p>Junte-se a mais de 2.500 profissionais que já economizam 12h/semana</p>
+            <a href="https://pay.hotmart.com/E106565818J?bid=1786980712313" class="btn btn-primary" style="font-size: 1.3rem; padding: 25px 60px;">
+                🚀 QUERO MEU ACESSO AGORA
+            </a>
+            <p class="urgency">
+                ⏰ Oferta termina em breve! Garanta seu desconto de 40% hoje.
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                🔒 Compra 100% segura • ⚡ Acesso imediato • ✅ Garantia de 7 dias
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
